@@ -30,6 +30,8 @@ T = {
     'apps': ('Apps and tools', 'Uygulamalar ve araçlar'),
     'news': ('Latest news', 'Son haberler'),
     'mascot': ('Kaharamamm in gaming gear', 'Kaharamamm, oyuncu ekipmanıyla'),
+    'mascotAlt': ('Kaharamamm, the MCVC Games mascot, at his desk with a controller',
+                  'Kaharamamm, MCVC Games\'in maskotu, masasında elinde oyun kumandasıyla'),
     'mascotSub': ('no swords, guns or goggles; drawn next', 'kılıç, silah ve gözlük yok; sıradaki çizim'),
     'photo': ('Your photo', 'Fotoğrafın'),
     'photoSub': ('send it when it suits you', 'uygun olduğunda gönder'),
@@ -184,8 +186,14 @@ def news(lang):
 
 
 # ---------------------------------------------------------------- pages
+def mascot_img(lang, cls):
+    # the owner's pick D on the review site's studio-mascot page (8 Dec 2026)
+    return ('<div class="%s pic"><img src="/assets/img/kaharamamm-desk.jpg" alt="%s" width="960" height="720"></div>'
+            % (cls, t(T['mascotAlt'], lang)))
+
+
 def home(lang):
-    art = slot('art', t(T['mascot'], lang), t(T['mascotSub'], lang))
+    art = mascot_img(lang, 'art')
     b = ('<section class="lead"><div class="wrap%s"><div class="txt"><h1>%s</h1><p>%s</p><div class="btns"><a class="btn" href="#games">%s</a>'
          '<a class="tlink" href="%s">%s</a></div></div>%s</div></section>'
          % ('' if art else ' solo', t(T['line'], lang), t(T['first'], lang), t(T['see'], lang), u(lang, '/about/'), t(T['aboutBtn'], lang),
@@ -234,11 +242,11 @@ def arcanomaly(lang):
 def about(lang):
     b = '<section class="pagehead"><div class="wrap"><h1>%s</h1><p>%s</p></div></section>' % (t(ABOUT['title'], lang), t(T['promo'], lang))
     photo = slot('photo', t(T['photo'], lang), t(T['photoSub'], lang))
-    mascot = slot('photo', t(T['mascot'], lang), t(T['mascotSub'], lang))
+    mascot = mascot_img(lang, 'shot')
     b += ('<section class="sec"><div class="wrap founder%s">%s<div><div class="role">%s</div><h2 style="font-size:34px">%s</h2><p>%s</p>'
           '<div class="btns" style="margin-top:20px"><a class="btn ghost" href="%s">%s →</a></div></div></div></section>'
           % ('' if photo else ' solo', photo, t(F['role'], lang), F['name'], t(F['p'], lang), F['url'], t(F['more'], lang)))
-    b += ('<section class="sec alt"><div class="wrap founder%s">%s<div><div class="role">%s</div><h2 style="font-size:34px">Kaharamamm</h2><p>%s</p></div></div></section>'
+    b += ('<section class="sec alt"><div class="wrap founder wide%s">%s<div><div class="role">%s</div><h2 style="font-size:34px">Kaharamamm</h2><p>%s</p></div></div></section>'
           % ('' if mascot else ' solo', mascot, t(ABOUT['mascotRole'], lang), t(ABOUT['mascotP'], lang)))
     b += ('<section class="sec"><div class="wrap"><div class="sec-h"><h2>%s</h2></div><div class="grid2">'
           '<a class="card" href="%s"><h3>%s</h3><p>%s</p></a><a class="card" href="%s"><h3>%s</h3><p>%s</p></a></div></div></section>'
@@ -252,6 +260,8 @@ def about(lang):
 
 # ---------------------------------------------------------------- assets (studio PC only)
 SRC = {
+    # Kaharamamm at his desk: the owner's pick D (studio-mascot page, 8 Dec 2026); the Lore session files the approved copy
+    'mascot': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-mascot/D-gaming-desk.png',
     'logo': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo.svg',
     'logo_big': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r4/play/logo-big-mid.png',
     'icon_m': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r3/play/developer-icon-512-m-dark.png',
@@ -298,6 +308,8 @@ def assets():
     # this file under the same name.
     Image.open(SRC['shots'] + '1-fight.jpg').convert('RGB').crop((430, 205, 1500, 727)).save(
         os.path.join(img, 'arcanomaly', 'keyart.jpg'), quality=85, optimize=True, progressive=True)
+    Image.open(SRC['mascot']).convert('RGB').resize((960, 720), Image.LANCZOS).save(
+        os.path.join(img, 'kaharamamm-desk.jpg'), quality=86, optimize=True, progressive=True)
     for a in APPS:
         if 'icon' in a:
             Image.open(SRC['apps'] + a['icon'] + '-icon.png').convert('RGBA').resize((120, 120), Image.LANCZOS).save(os.path.join(img, 'apps', a['icon'] + '.png'), optimize=True)

@@ -64,6 +64,8 @@ header.top nav a.on{border-bottom-color:var(--brand)}
 .lead p{margin:0;font-size:19px;color:var(--mid)}
 .lead .art{height:330px}
 .lead .wrap.solo{grid-template-columns:1fr}
+.lead .art.pic{height:auto;aspect-ratio:4/3}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 
 /* home: the wall */
 .wall-h{font:700 26px/1.1 BSC;margin:0 0 16px}
@@ -123,6 +125,7 @@ header.top nav a.on{border-bottom-color:var(--brand)}
 .founder p{margin:12px 0 0;color:var(--mid);max-width:640px}
 .founder .photo{aspect-ratio:4/5}
 .founder.solo{grid-template-columns:1fr}
+.founder.wide{grid-template-columns:minmax(0,440px) 1fr}.founder .shot{aspect-ratio:4/3}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px}
 .sec.alt .card{background:var(--bg)}
@@ -154,7 +157,7 @@ footer .small a{text-decoration:underline;text-underline-offset:3px}
  .pagehead{padding:36px 0 28px}.pagehead h1{font-size:38px}.gbar h1{font-size:30px}
  .twocol{grid-template-columns:1fr;gap:28px}
  .gallery{grid-template-columns:1fr 1fr}.gallery a:first-child{grid-column:span 2;grid-row:auto}.gallery a:first-child img{aspect-ratio:16/9}
- .founder{grid-template-columns:1fr;gap:18px}.founder .photo{width:160px}
+ .founder{grid-template-columns:1fr;gap:18px}.founder .photo{width:160px}.founder.wide{grid-template-columns:1fr}
  .grid2{grid-template-columns:1fr}
  footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
 }
