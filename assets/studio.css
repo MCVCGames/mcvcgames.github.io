@@ -98,6 +98,8 @@ header.top nav a.on{border-bottom-color:var(--brand)}
 .pagehead h1{font-size:56px}
 .pagehead p{margin:12px 0 0;color:var(--mid);max-width:720px;font-size:19px}
 .keyart{width:100%;aspect-ratio:1024/500;max-height:520px;object-fit:cover;object-position:center 45%;background:#000}
+.keyart.full{aspect-ratio:2/1;max-height:min(72vh,760px);object-position:center 30%}
+.tile.game>img{object-position:10% 30%}
 .wrap.kwrap{padding-top:28px}.kwrap .keyart{display:block;border-radius:6px;border:1px solid var(--line)}
 .gbar .wrap{display:flex;flex-direction:column;gap:14px;padding-top:24px;padding-bottom:28px}
 .gbar h1{font-size:44px}

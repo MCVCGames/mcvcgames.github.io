@@ -68,7 +68,7 @@ ARC = {
 GROUP = 'https://groups.google.com/g/arcanomaly-testers'
 TEST = 'https://play.google.com/apps/testing/com.mcvcgames.arcanomaly'
 # True once Arcanomaly's real key art (wide enough for a full-width banner) replaces the stand-in crop
-KEYART_FULL = False
+KEYART_FULL = True
 SHOTS = [('1-fight', 'A fight in the village', 'Köyde bir dövüş'), ('3-boss', 'A boss arrives', 'Bir boss geliyor'),
          ('2-cards', 'Picking a level-up card', 'Seviye kartı seçimi'), ('4-road', 'The Road, the world map', 'Yol, dünya haritası'),
          ('5-victory', 'Victory and loot', 'Zafer ve ganimet')]
@@ -199,7 +199,7 @@ def home(lang):
          % ('' if art else ' solo', t(T['line'], lang), t(T['first'], lang), t(T['see'], lang), u(lang, '/about/'), t(T['aboutBtn'], lang),
             art))
     b += ('<section id="games"><div class="wrap"><h2 class="vh">%s</h2><div class="wall games"><a class="tile game" href="%s">'
-          '<img src="/assets/img/arcanomaly/keyart.jpg" alt="" width="1070" height="522">'
+          '<img src="/assets/img/arcanomaly/keyart.jpg" alt="" width="1774" height="887">'
           '<div class="cap"><div class="chips"><span class="chip on">%s</span><span class="chip" lang="en">Android</span></div><h3>Arcanomaly</h3><span class="mid">%s</span></div></a></div></div></section>'
           % (t(T['games'], lang), u(lang, '/arcanomaly/'), t(ARC['status'], lang), t(ARC['short'], lang)))
     b += ('<section id="apps"><div class="wrap"><h2 class="wall-h">%s</h2><div class="wall">%s'
@@ -221,7 +221,7 @@ def arcanomaly(lang):
                     for s in ARC['steps'])
     shots = ''.join('<a href="/assets/img/arcanomaly/%s-1920.jpg"><img src="/assets/img/arcanomaly/%s-1280.jpg" alt="%s" width="1280" height="720" loading="lazy"></a>'
                     % (n, n, en if lang == EN else tr) for n, en, tr in SHOTS)
-    art = '<img class="keyart" src="/assets/img/arcanomaly/keyart.jpg" alt="Arcanomaly" width="1070" height="522">'
+    art = '<img class="keyart%s" src="/assets/img/arcanomaly/keyart.jpg" alt="Arcanomaly" width="1774" height="887">' % (' full' if KEYART_FULL else '')
     if not KEYART_FULL:  # the stand-in crop is 1070 px wide: keep it at the content width so it is never blown up
         art = '<div class="wrap kwrap">%s</div>' % art
     b = ('<section>' + art +
@@ -260,6 +260,8 @@ def about(lang):
 
 # ---------------------------------------------------------------- assets (studio PC only)
 SRC = {
+    # Arcanomaly's key art, night, approved 8 Dec 2026 (round-2 'yes' after the runner fix, round 3; Lore session)
+    'keyart': 'D:/Claude-Assets/09-Generated/Arcanomaly/store/banner/banner-master-1774-no-name.png',
     # Kaharamamm at his desk: the owner's pick D (studio-mascot page, 8 Dec 2026); the Lore session files the approved copy
     'mascot': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-mascot/D-gaming-desk.png',
     'logo': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo.svg',
@@ -303,10 +305,8 @@ def assets():
         im = Image.open(SRC['shots'] + n + '.jpg').convert('RGB')
         im.resize((1920, 1080), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', n + '-1920.jpg'), quality=80, optimize=True, progressive=True)
         im.resize((1280, 720), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', n + '-1280.jpg'), quality=80, optimize=True, progressive=True)
-    # Arcanomaly's key art (home tile + game page banner). Stand-in: the middle of the fight capture, clear of the HUD
-    # (top bar ends at y 190, joystick left of x 420, buttons right of x 1510). The Lore session's new key art replaces
-    # this file under the same name.
-    Image.open(SRC['shots'] + '1-fight.jpg').convert('RGB').crop((430, 205, 1500, 727)).save(
+    # Arcanomaly's key art (home tile + game page banner): the approved night scene without the name
+    Image.open(SRC['keyart']).convert('RGB').save(
         os.path.join(img, 'arcanomaly', 'keyart.jpg'), quality=85, optimize=True, progressive=True)
     Image.open(SRC['mascot']).convert('RGB').resize((960, 720), Image.LANCZOS).save(
         os.path.join(img, 'kaharamamm-desk.jpg'), quality=86, optimize=True, progressive=True)
