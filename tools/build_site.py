@@ -69,9 +69,11 @@ GROUP = 'https://groups.google.com/g/arcanomaly-testers'
 TEST = 'https://play.google.com/apps/testing/com.mcvcgames.arcanomaly'
 # True once Arcanomaly's real key art (wide enough for a full-width banner) replaces the stand-in crop
 KEYART_FULL = True
-SHOTS = [('1-fight', 'A fight in the village', 'Köyde bir dövüş'), ('3-boss', 'A boss arrives', 'Bir boss geliyor'),
-         ('2-cards', 'Picking a level-up card', 'Seviye kartı seçimi'), ('4-road', 'The Road, the world map', 'Yol, dünya haritası'),
-         ('5-victory', 'Victory and loot', 'Zafer ve ganimet')]
+# The eight store screenshots (owner's round-6 pick, 12 Dec 2026), one set per language: assets/store/screenshots/<lang>/
+SHOTS = [('01-ambrose', 'Ambrose, the first boss', 'İlk boss Ambrose'), ('02-horde', 'Cutting through the horde', 'Sürüyü yararak'),
+         ('03-cards', 'A new combo every run', 'Her turda yeni bir kombo'), ('04-ultimate', 'The ultimate', 'Ulti'),
+         ('05-king-veleda', 'King Arsames and Veleda', 'Kral Arsames ve Veleda'), ('06-road', 'The Road, the world map', 'Yol, dünya haritası'),
+         ('07-tower', 'The Tower', 'Kule'), ('08-skill-tree', 'The skill tree', 'Yetenek ağacı')]
 APPS = [
     {'name': 'StreamCamels', 'icon': 'streamcamels',
      'd': ('An app for Kick streamers, with CamelBot: an AI chat bot that talks, moderates and runs your stream.',
@@ -219,8 +221,9 @@ def arcanomaly(lang):
     steps = ''.join('<li><span>%s</span></li>' % t(s, lang).format(g='<a href="%s">%s</a>' % (GROUP, show_url(GROUP)),
                                                                       t='<a href="%s">%s</a>' % (TEST, show_url(TEST)))
                     for s in ARC['steps'])
-    shots = ''.join('<a href="/assets/img/arcanomaly/%s-1920.jpg"><img src="/assets/img/arcanomaly/%s-1280.jpg" alt="%s" width="1280" height="720" loading="lazy"></a>'
-                    % (n, n, en if lang == EN else tr) for n, en, tr in SHOTS)
+    sl = 'en' if lang == EN else 'tr'
+    shots = ''.join('<a href="/assets/img/arcanomaly/%s/%s-1920.jpg"><img src="/assets/img/arcanomaly/%s/%s-1280.jpg" alt="%s" width="1280" height="720" loading="lazy"></a>'
+                    % (sl, n, sl, n, en if lang == EN else tr) for n, en, tr in SHOTS)
     art = '<img class="keyart%s" src="/assets/img/arcanomaly/keyart.jpg" alt="Arcanomaly" width="1774" height="887">' % (' full' if KEYART_FULL else '')
     if not KEYART_FULL:  # the stand-in crop is 1070 px wide: keep it at the content width so it is never blown up
         art = '<div class="wrap kwrap">%s</div>' % art
@@ -301,10 +304,12 @@ def assets():
     lg = big.resize((w, round(big.height * w / big.width)), Image.LANCZOS)
     card.paste(lg, ((1200 - w) // 2, (630 - lg.height) // 2))
     card.save(os.path.join(img, 'og-card.png'), optimize=True)
-    for n, _, _ in SHOTS:
-        im = Image.open(SRC['shots'] + n + '.jpg').convert('RGB')
-        im.resize((1920, 1080), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', n + '-1920.jpg'), quality=80, optimize=True, progressive=True)
-        im.resize((1280, 720), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', n + '-1280.jpg'), quality=80, optimize=True, progressive=True)
+    for sl in ('en', 'tr'):
+        os.makedirs(os.path.join(img, 'arcanomaly', sl), exist_ok=True)
+        for n, _, _ in SHOTS:
+            im = Image.open(SRC['shots'] + sl + '/' + n + '.jpg').convert('RGB')
+            im.resize((1920, 1080), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', sl, n + '-1920.jpg'), quality=80, optimize=True, progressive=True)
+            im.resize((1280, 720), Image.LANCZOS).save(os.path.join(img, 'arcanomaly', sl, n + '-1280.jpg'), quality=80, optimize=True, progressive=True)
     # Arcanomaly's key art (home tile + game page banner): the approved night scene without the name
     Image.open(SRC['keyart']).convert('RGB').save(
         os.path.join(img, 'arcanomaly', 'keyart.jpg'), quality=85, optimize=True, progressive=True)
