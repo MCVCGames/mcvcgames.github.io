@@ -1,17 +1,17 @@
-/* MCVC Games studio site. Layout S2 (catalogue wall) in the Signal palette, approved by the owner on 8 Dec 2026
+/* MCVC Games studio site. Layout S2 (catalogue wall), approved by the owner on 8 Dec 2026; colours from the final logo (12 Dec 2026): deep red brand, bright red accents
    (review site studio-site-r2 and -r3). Written by hand; the pages come from tools/build_site.py. */
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/Barlow-500.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/Barlow-600.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/Barlow-700.woff2) format("woff2")}
 @font-face{font-family:BSC;font-weight:700;font-display:swap;src:url(fonts/BarlowSemiCondensed-700.woff2) format("woff2")}
 @font-face{font-family:BSC;font-weight:800;font-display:swap;src:url(fonts/BarlowSemiCondensed-800.woff2) format("woff2")}
-:root{--bg:#0F0F0F;--fg:#F4F2EC;--brand:#FFC21A;--ink:#111111;--surface:#1A1A1A;--line:#2C2C2C;--mid:#A6A6A0;color-scheme:dark}
+:root{--bg:#0F0F0F;--fg:#F4F2EC;--brand:#B3202A;--brand-hi:#E4322B;--ink:#111111;--on-brand:#F4F2EC;--surface:#1A1A1A;--line:#2C2C2C;--mid:#A6A6A0;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 html{scroll-padding-top:90px}
 body{background:var(--bg);color:var(--fg);font:500 17px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--brand-hi);outline-offset:3px;border-radius:2px}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 h1,h2,h3{font-family:BSC;font-weight:700;line-height:1.08;margin:0;letter-spacing:-.005em}
@@ -44,8 +44,8 @@ header.top nav a.on{border-bottom-color:var(--brand)}
 
 /* buttons and chips */
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 Barlow;padding:15px 22px;border-radius:4px;border:2px solid var(--brand);background:var(--brand);color:var(--ink)}
-.btn:hover{background:#FFD04D;border-color:#FFD04D}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 Barlow;padding:15px 22px;border-radius:4px;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand)}
+.btn:hover{background:#C9282F;border-color:#C9282F}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--fg)}
 .tlink{font:700 16px/1 Barlow;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;padding:15px 6px}
@@ -111,7 +111,7 @@ header.top nav a.on{border-bottom-color:var(--brand)}
 .feats li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:3px;background:var(--brand)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px;max-width:820px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:baseline}
-.steps li::before{content:counter(s);font:800 30px/1 BSC;color:var(--brand)}
+.steps li::before{content:counter(s);font:800 30px/1 BSC;color:var(--brand-hi)}
 .steps a{text-decoration:underline;text-underline-offset:4px;word-break:break-word}
 .note{color:var(--mid);font-size:15px;margin:22px 0 0;max-width:820px}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}

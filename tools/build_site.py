@@ -139,7 +139,7 @@ def header(lang, page, on):
         sw = '<b>EN</b><span>/</span><a href="%s" hreflang="tr" lang="tr">TR</a>' % u(other, page)
     else:
         sw = '<a href="%s" hreflang="en" lang="en">EN</a><span>/</span><b>TR</b>' % u(other, page)
-    return ('<header class="top"><div class="wrap"><a class="logo" href="%s"><img src="/assets/img/mcvc-games-logo.svg" alt="MCVC Games" width="104" height="46"></a>'
+    return ('<header class="top"><div class="wrap"><a class="logo" href="%s"><img src="/assets/img/mcvc-games-logo.svg" alt="MCVC Games" width="120" height="46"></a>'
             '<nav aria-label="%s">%s</nav><div class="lang">%s</div>'
             '<details class="menu"><summary>%s</summary><div class="drop">%s<div class="lang">%s</div></div></details></div></header>'
             % (u(lang, '/'), t(('Main', 'Ana menü'), lang), nav, sw, t(T['menu'], lang), nav, sw))
@@ -149,7 +149,7 @@ def footer(lang):
     apps = ''.join('<span class="t">%s</span>' % a['name'] for a in APPS)
     studio = ''.join('<a href="%s">%s</a>' % (u(lang, p), en if lang == EN else tr) for k, p, en, tr in T['nav'] if k in ('about', 'news', 'contact'))
     return ('<footer><div class="wrap"><div class="cols">'
-            '<div><div class="flogo"><img src="/assets/img/mcvc-games-logo.svg" alt="MCVC Games" width="136" height="60" loading="lazy"></div>'
+            '<div><div class="flogo"><img src="/assets/img/mcvc-games-logo.svg" alt="MCVC Games" width="156" height="60" loading="lazy"></div>'
             '<p class="mid" style="margin:16px 0 0;max-width:320px;font-size:15px">%s</p></div>'
             '<div><h4>%s</h4><a href="%s">Arcanomaly</a><h4 style="margin-top:22px">%s</h4>%s</div>'
             '<div><h4>%s</h4>%s</div></div>'
@@ -268,8 +268,9 @@ SRC = {
     # Kaharamamm at his desk: the owner's pick D (studio-mascot page, 8 Dec 2026); the Lore session files the approved copy
     'mascot': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-mascot/D-gaming-desk.png',
     'logo': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo.svg',
-    'logo_big': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r4/play/logo-big-mid.png',
-    'icon_m': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r3/play/developer-icon-512-m-dark.png',
+    'logo_big': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo-on-black-2456.png',
+    'icon_m': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-mark-512.png',
+    'mark': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-mark-512.svg',
     'intro_trace': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/intro_trace.js',
     'shots': 'D:/Unity Projects/Arcanomaly/assets/store/screenshots/',
     'apps': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/art/',
@@ -286,15 +287,8 @@ def assets():
     for d in (img, os.path.join(img, 'arcanomaly'), os.path.join(img, 'apps'), os.path.join(ROOT, 'assets', 'fonts')):
         os.makedirs(d, exist_ok=True)
     shutil.copy(SRC['logo'], os.path.join(img, 'mcvc-games-logo.svg'))
-    # favicon: the intro's M over the yellow bar, on black (the icon marked Good in round 2)
-    s = open(SRC['intro_trace'], encoding='utf-8').read()
-    I = json.loads(s[s.index('{'):s.rindex('}') + 1])
-    k, mw, mh, gap, bh = 0.92, 310 * 0.92, 295 * 0.92, 22, 22
-    ty, left = (512 - (mh + gap + bh)) / 2, (512 - mw) / 2
-    open(os.path.join(img, 'favicon.svg'), 'w', encoding='utf-8').write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="64" fill="#0F0F0F"/>'
-        '<g transform="translate(%.1f %.1f) scale(%.2f)"><path fill="#F4F2EC" d="%s"/></g><rect x="%.1f" y="%.1f" width="%.1f" height="%d" fill="#FFC21A"/></svg>\n'
-        % (left, ty, k, I['m'], left, ty + mh + gap, mw, bh))
+    # favicon: the logo's M with its red shadow over a white line (the final logo, style 2b, 12 Dec 2026)
+    shutil.copy(SRC['mark'], os.path.join(img, 'favicon.svg'))
     m = Image.open(SRC['icon_m']).convert('RGB')
     m.resize((32, 32), Image.LANCZOS).save(os.path.join(img, 'favicon-32.png'), optimize=True)
     m.resize((180, 180), Image.LANCZOS).save(os.path.join(img, 'apple-touch-icon.png'), optimize=True)
