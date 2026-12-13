@@ -5,6 +5,7 @@ The MCVC Games website, served by GitHub Pages at https://mcvcgames.com (custom 
 - **Studio pages:** home, Arcanomaly and About, in English (`/`) and Turkish (`/tr/`). Layout S2 in the Signal palette with the studio logo, approved by the owner in December 2026.
 - **Policy pages:** each game's privacy policy and terms of service (Arcanomaly: `arcanomaly/privacy.html`, `arcanomaly/terms.html`). Google Play links to these addresses, so they never move. They are written by hand and use `assets/site.css`.
 - `app-ads.txt` for AdMob.
+- **Licence pages:** `/license/` lists the MCVC Games licences and `/license/1.1/` is the current one, made by `python tools/build_license.py` from `license/<version>/LICENSE.txt` (the text exactly as it ships in the repositories). A published version is never edited: a change is a new folder and a new row in the script's `VERSIONS`.
 
 ## How the studio pages are made
 
