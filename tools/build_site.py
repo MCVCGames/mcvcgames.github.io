@@ -292,6 +292,8 @@ SRC = {
     'intro_trace': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/intro_trace.js',
     'shots': 'D:/Unity Projects/Arcanomaly/assets/store/screenshots/',
     'apps': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/art/',
+    # an app's own icon where its repository makes one: StreamCamels' icon "B" (owner, 13 Dec 2026; scripts/make-icons.py there)
+    'app_icon': {'streamcamels': 'C:/Users/shado/Desktop/Projects/CamelBot-v2/build/icon-master.png'},
     'fonts': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/fonts/',
     'ofl': 'D:/Unity Projects/Arcanomaly/game/Assets/Arcanomaly/Resources/UI/Fonts/',
 }
@@ -329,7 +331,7 @@ def assets():
         os.path.join(img, 'kaharamamm-desk.jpg'), quality=86, optimize=True, progressive=True)
     for a in APPS:
         if 'icon' in a:
-            Image.open(SRC['apps'] + a['icon'] + '-icon.png').convert('RGBA').resize((120, 120), Image.LANCZOS).save(os.path.join(img, 'apps', a['icon'] + '.png'), optimize=True)
+            Image.open(SRC['app_icon'].get(a['icon'], SRC['apps'] + a['icon'] + '-icon.png')).convert('RGBA').resize((120, 120), Image.LANCZOS).save(os.path.join(img, 'apps', a['icon'] + '.png'), optimize=True)
     fonts = {'Barlow-500': 'Barlow-500.ttf', 'Barlow-600': 'Barlow-600.ttf', 'Barlow-700': 'Barlow-700.ttf',
              'BarlowSemiCondensed-700': 'BarlowSemiCondensed-Bold.ttf', 'BarlowSemiCondensed-800': 'BarlowSemiCondensed-ExtraBold.ttf'}
     for out, src in fonts.items():
