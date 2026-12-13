@@ -109,7 +109,7 @@ ABOUT = {
 EMAIL = 'mcvcgamesdev@gmail.com'
 # the studio's channels (owner, 13 Dec 2026); Kick and Twitch are Kaharamamm's streams
 SOCIAL = [('YouTube', 'https://www.youtube.com/@MCVCGames'), ('X', 'https://x.com/MCVCGames'),
-          ('Instagram', 'https://www.instagram.com/mcvcgames/'), ('Kick', 'https://kick.com/mcvckaharamamm'),
+          ('Instagram', 'https://www.instagram.com/mcvcgames/'), ('Discord', 'https://discord.gg/7mhvsmBcZa'), ('Kick', 'https://kick.com/mcvckaharamamm'),
           ('Twitch', 'https://www.twitch.tv/mcvckaharamamm')]
 FOLLOW = ('Follow us', 'Bizi takip edin')
 
