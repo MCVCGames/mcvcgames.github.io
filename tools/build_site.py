@@ -107,6 +107,15 @@ ABOUT = {
     'contactP': ('Players, press and partners: write to us.', 'Oyuncular, basın ve iş ortakları: bize yazın.'),
 }
 EMAIL = 'mcvcgamesdev@gmail.com'
+# the studio's channels (owner, 13 Dec 2026); Kick and Twitch are Kaharamamm's streams
+SOCIAL = [('YouTube', 'https://www.youtube.com/@MCVCGames'), ('X', 'https://x.com/MCVCGames'),
+          ('Instagram', 'https://www.instagram.com/mcvcgames/'), ('Kick', 'https://kick.com/mcvckaharamamm'),
+          ('Twitch', 'https://www.twitch.tv/mcvckaharamamm')]
+FOLLOW = ('Follow us', 'Bizi takip edin')
+
+
+def social_links():
+    return ''.join('<a href="%s" rel="me noopener" target="_blank">%s</a>' % (url, name) for name, url in SOCIAL)
 
 
 def t(pair, lang):
@@ -152,10 +161,17 @@ def footer(lang):
             '<div><div class="flogo"><img src="/assets/img/mcvc-games-logo.svg" alt="MCVC Games" width="156" height="60" loading="lazy"></div>'
             '<p class="mid" style="margin:16px 0 0;max-width:320px;font-size:15px">%s</p></div>'
             '<div><h4>%s</h4><a href="%s">Arcanomaly</a><h4 style="margin-top:22px">%s</h4>%s</div>'
-            '<div><h4>%s</h4>%s</div></div>'
+            '<div><h4>%s</h4>%s</div><div><h4>%s</h4>%s</div></div>'
             '<div class="small">© 2026 MCVC Games · Ankara, Türkiye · <a href="mailto:%s">%s</a> · %s</div></div></footer>'
             % (t(T['promo'], lang), t(('Games', 'Oyunlar'), lang), u(lang, '/arcanomaly/'), t(('Apps', 'Uygulamalar'), lang), apps,
-               t(T['studio'], lang), studio, EMAIL, EMAIL, t(('This site sets no cookies.', 'Bu site çerez kullanmaz.'), lang)))
+               t(T['studio'], lang), studio, t(FOLLOW, lang), social_links(), EMAIL, EMAIL, t(('This site sets no cookies.', 'Bu site çerez kullanmaz.'), lang)))
+
+
+def org_ld():
+    import json
+    d = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'MCVC Games', 'url': SITE,
+         'logo': SITE + '/assets/img/apple-touch-icon.png', 'email': EMAIL, 'sameAs': [url for _, url in SOCIAL]}
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(d, ensure_ascii=False)
 
 
 def page(lang, path, title, desc, body, on=''):
@@ -169,9 +185,9 @@ def page(lang, path, title, desc, body, on=''):
             '<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:image" content="%s/assets/img/og-card.png">\n'
             '<meta property="og:locale" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n'
             '<link rel="preload" href="/assets/fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>\n'
-            '<link rel="stylesheet" href="/assets/studio.css">\n</head>\n<body>\n%s\n<main>\n%s\n</main>\n%s\n</body>\n</html>\n'
+            '<link rel="stylesheet" href="/assets/studio.css">\n%s</head>\n<body>\n%s\n<main>\n%s\n</main>\n%s\n</body>\n</html>\n'
             % (lang, title, desc, alt(lang), alt(EN), alt(TR), alt(EN), title, desc, alt(lang), SITE, 'en_US' if lang == EN else 'tr_TR',
-               header(lang, path, on), body, footer(lang)))
+               org_ld() if path == '/' else '', header(lang, path, on), body, footer(lang)))
 
 
 def app_icon(a):
@@ -256,8 +272,9 @@ def about(lang):
           % (t(ABOUT['make'], lang), u(lang, '/arcanomaly/'), t(('Games', 'Oyunlar'), lang), t(ABOUT['makeGames'], lang),
              u(lang, '/#apps'), t(('Apps', 'Uygulamalar'), lang), t(ABOUT['makeApps'], lang)))
     b += ('<section class="sec alt" id="contact"><div class="wrap"><div class="sec-h"><h2>%s</h2></div><p class="mid" style="margin:0 0 12px">%s</p>'
-          '<p class="contact" style="margin:0"><a href="mailto:%s">%s</a></p></div></section>'
-          % (t(ABOUT['contact'], lang), t(ABOUT['contactP'], lang), EMAIL, EMAIL))
+          '<p class="contact" style="margin:0"><a href="mailto:%s">%s</a></p>'
+          '<h3 class="follow-h">%s</h3><div class="social">%s</div></div></section>'
+          % (t(ABOUT['contact'], lang), t(ABOUT['contactP'], lang), EMAIL, EMAIL, t(FOLLOW, lang), social_links()))
     return page(lang, '/about/', '%s · MCVC Games' % t(ABOUT['title'], lang), t(T['promo'], lang), b, 'about')
 
 
