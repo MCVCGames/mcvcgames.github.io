@@ -284,7 +284,7 @@ SRC = {
     'keyart': 'D:/Claude-Assets/09-Generated/Arcanomaly/store/banner/banner-master-1774-no-name.png',
     # Kaharamamm at his desk: the owner's pick D (studio-mascot page, 8 Dec 2026), with a bare left wrist since 13 Dec 2026
     # (owner: the mascot wears no watch or strap any more; only the wrist was edited, the rest is the approved picture)
-    'mascot': 'D:/MCVC-Games-Materials/Branding/Mascot/Kaharamamm-Studio-Desk/kaharamamm-studio-desk.png',
+    'mascot': 'D:/MCVC-Games-Materials/Branding/Mascot/Kaharamamm-Studio-Desk/kaharamamm-studio-desk-v2-shorter-neck.png',
     'logo': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo.svg',
     'logo_big': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-logo-on-black-2456.png',
     'icon_m': 'D:/MCVC-Games-Materials/Branding/Logos/MCVC-Games-Logo/mcvc-games-mark-512.png',
