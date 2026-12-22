@@ -84,7 +84,7 @@ APPS = [
     {'name': 'SpectraStage', 'mono': 'SS',
      'd': ('Run, automate and watch interactive livestream experiences across streaming platforms, from one local app.',
            'Etkileşimli yayın deneyimlerini birden çok platformda tek bir yerel uygulamadan çalıştır, otomatikleştir ve izle.')},
-    {'name': 'Hermesona', 'mono': 'H',
+    {'name': 'Conclavier', 'icon': 'conclavier',
      'd': ('A local-first desktop AI workspace: projects, conversations, files and AI connections in one place.',
            'Yerel öncelikli bir masaüstü yapay zekâ çalışma alanı: projeler, sohbetler, dosyalar ve yapay zekâ bağlantıları tek yerde.')},
 ]
@@ -293,7 +293,9 @@ SRC = {
     'shots': 'D:/Unity Projects/Arcanomaly/assets/store/screenshots/',
     'apps': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/art/',
     # an app's own icon where its repository makes one: StreamCamels' icon "B" (owner, 13 Dec 2026; scripts/make-icons.py there)
-    'app_icon': {'streamcamels': 'C:/Users/shado/Desktop/Projects/CamelBot-v2/build/icon-master.png'},
+    'app_icon': {'streamcamels': 'C:/Users/shado/Desktop/Projects/CamelBot-v2/build/icon-master.png',
+                 # Conclavier's icon A1 (owner, 21 Dec 2026; its D342), the app was called Hermesona before
+                 'conclavier': 'C:/Users/shado/Desktop/Projects/Hermesona/workspace/renderer/conclavier.ico'},
     'fonts': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/fonts/',
     'ofl': 'D:/Unity Projects/Arcanomaly/game/Assets/Arcanomaly/Resources/UI/Fonts/',
 }
