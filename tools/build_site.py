@@ -295,7 +295,7 @@ SRC = {
     # an app's own icon where its repository makes one: StreamCamels' icon "B" (owner, 13 Dec 2026; scripts/make-icons.py there)
     'app_icon': {'streamcamels': 'C:/Users/shado/Desktop/Projects/CamelBot-v2/build/icon-master.png',
                  # Conclavier's icon A1 (owner, 21 Dec 2026; its D342), the app was called Hermesona before
-                 'conclavier': 'C:/Users/shado/Desktop/Projects/Hermesona/workspace/renderer/conclavier.ico'},
+                 'conclavier': 'C:/Users/shado/Desktop/Projects/Conclavier/workspace/renderer/conclavier.ico'},
     'fonts': 'D:/Claude-Assets/_review/arcanomaly/pending/studio-site-r2/fonts/',
     'ofl': 'D:/Unity Projects/Arcanomaly/game/Assets/Arcanomaly/Resources/UI/Fonts/',
 }
